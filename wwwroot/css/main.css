@@ -2018,4 +2018,7 @@ ul.link-list li:first-child {
     label{
         display: block;
     }
+    a{
+        display: block;
+    }
 }

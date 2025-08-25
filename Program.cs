@@ -41,7 +41,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.Name = "Museum";
     options.Cookie.HttpOnly = true;
     options.LoginPath = "/account/login";
-    options.AccessDeniedPath = "/account/accessdinied";
+    options.AccessDeniedPath = "/Account/AccessDenied";;
     options.SlidingExpiration = true;
 
 });
@@ -51,10 +51,24 @@ builder.Services.AddAuthorization(a =>
     a.AddPolicy("AdminArea",policy=>policy.RequireRole("admin"));
 });
 
-builder.Services.AddControllersWithViews(c =>
-{ 
-    c.Conventions.Add(new AdminAreaAuthorization("Admin", "AdminArea"));
+// builder.Services.AddControllersWithViews(c =>
+// { 
+//     c.Conventions.Add(new AdminAreaAuthorization("Admin", "AdminArea"));
+// });
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminPolicy", policy =>
+    {
+        policy.RequireRole("admin");
+        policy.RequireAuthenticatedUser();
+        policy.AuthenticationSchemes.Add("Identity.Application");
+    });
 });
+
+
+
+
 
 var app = builder.Build();
 
@@ -67,10 +81,14 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 
+// app.MapControllerRoute(
+//     name: "admin",
+//     pattern: "{area:exists}/{controller=home}/{action=Index}/{id?}"
+// );
+
 app.MapControllerRoute(
-    name: "admin",
-    pattern: "{area:exists}/{controller=home}/{action=Index}/{id?}"
-);
+    name: "areaRoute",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
     
 
 app.MapControllerRoute(

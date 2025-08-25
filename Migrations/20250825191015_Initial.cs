@@ -220,12 +220,12 @@ namespace MuseumWeb.Migrations
             migrationBuilder.InsertData(
                 table: "AspNetRoles",
                 columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
-                values: new object[] { "BE123BA3-1380-4DA9-9DF6-A5784FB1497B", null, "Admin", "ADMIN" });
+                values: new object[] { "BE123BA3-1380-4DA9-9DF6-A5784FB1497B", "e438365f-5b18-4db7-80a5-c9de17cd30ea", "admin", "ADMIN" });
 
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "08688E7E-4F94-4818-A822-0DC1CDFD3BE6", 0, "a0703d9d-7add-41b8-ad31-2db67cef362b", "ad@mail.ru", true, false, null, null, "ADMIN", "AQAAAAIAAYagAAAAEBr4RhPpoMwWuoOsAP+jsKrmTJz0UUk76UH6T7lzR856Sh0PSeb2Qki4dY8WOcr0Cw==", null, false, "", false, "admin" });
+                values: new object[] { "08688E7E-4F94-4818-A822-0DC1CDFD3BE6", 0, "1661b44a-b407-4498-9162-5b712f43a326", "ad@mail.ru", true, true, null, "AD@MAIL.RU", "ADMIN", "AQAAAAIAAYagAAAAEHm/D/jBzE7EPflP8Zu06F+xTuBoqSTVVI9+cluA2ZOyqNgcUaWNrrj5/WH/EGX+RA==", null, false, "dff679d8-35b0-47a0-b24c-d7b3222e1b4e", false, "admin" });
 
             migrationBuilder.InsertData(
                 table: "TextFields",

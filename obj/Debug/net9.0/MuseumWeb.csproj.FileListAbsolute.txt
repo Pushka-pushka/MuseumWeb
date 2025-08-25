@@ -241,11 +241,13 @@
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/MuseumWeb.MvcApplicationPartsAssemblyInfo.cache
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/MuseumWeb.RazorAssemblyInfo.cache
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/MuseumWeb.RazorAssemblyInfo.cs
+/Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/MuseumWeb.sourcelink.json
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/rjimswa.dswa.cache.json
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/rjsmrazor.dswa.cache.json
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/rjsmcshtml.dswa.cache.json
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/scopedcss/bundle/MuseumWeb.styles.css
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/compressed/urmcnxcbqa-4wy2d2c11r.gz
+/Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/compressed/rpnbrbybrk-b2iwre1bqs.gz
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/compressed/h15qtcw88g-9h6w3yfwwj.gz
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/compressed/bokmhibism-0wh1oivfsu.gz
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/compressed/d2cjdeomvz-skd64sug8r.gz
@@ -419,4 +421,3 @@
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/MuseumWeb.pdb
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/MuseumWeb.genruntimeconfig.cache
 /Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/ref/MuseumWeb.dll
-/Users/alex/Desktop/musTest/MuseumWeb/MuseumWeb/obj/Debug/net9.0/compressed/rpnbrbybrk-x8bgneah15.gz

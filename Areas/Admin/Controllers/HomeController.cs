@@ -1,13 +1,30 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using MuseumWeb.Domain;
 
 namespace MuseumWeb.Areas.Admin.Controllers;
 
-[Area("Admin")]
+[Area("admin")]
+[Authorize(Policy = "AdminPolicy")]
 public class HomeController : Controller
 {
-    // GET
+    private readonly DataManager _dataManager;
+
+    public HomeController(DataManager dataManager)
+    {
+        _dataManager = dataManager;
+    }
+    
+    
     public IActionResult Index()
     {
-        return View();
+        return View(_dataManager.ServiceItems.GetServiceItems());
+        
     }
+    
+    // [AllowAnonymous]
+    // public IActionResult Test()
+    // {
+    //     return View(_dataManager.ServiceItems.GetServiceItems());
+    // }
 }

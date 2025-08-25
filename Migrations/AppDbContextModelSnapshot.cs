@@ -51,7 +51,8 @@ namespace MuseumWeb.Migrations
                         new
                         {
                             Id = "BE123BA3-1380-4DA9-9DF6-A5784FB1497B",
-                            Name = "Admin",
+                            ConcurrencyStamp = "e438365f-5b18-4db7-80a5-c9de17cd30ea",
+                            Name = "admin",
                             NormalizedName = "ADMIN"
                         });
                 });
@@ -149,14 +150,15 @@ namespace MuseumWeb.Migrations
                         {
                             Id = "08688E7E-4F94-4818-A822-0DC1CDFD3BE6",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "a0703d9d-7add-41b8-ad31-2db67cef362b",
+                            ConcurrencyStamp = "1661b44a-b407-4498-9162-5b712f43a326",
                             Email = "ad@mail.ru",
                             EmailConfirmed = true,
-                            LockoutEnabled = false,
+                            LockoutEnabled = true,
+                            NormalizedEmail = "AD@MAIL.RU",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEBr4RhPpoMwWuoOsAP+jsKrmTJz0UUk76UH6T7lzR856Sh0PSeb2Qki4dY8WOcr0Cw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEHm/D/jBzE7EPflP8Zu06F+xTuBoqSTVVI9+cluA2ZOyqNgcUaWNrrj5/WH/EGX+RA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "",
+                            SecurityStamp = "dff679d8-35b0-47a0-b24c-d7b3222e1b4e",
                             TwoFactorEnabled = false,
                             UserName = "admin"
                         });

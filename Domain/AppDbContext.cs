@@ -15,37 +15,83 @@ public class AppDbContext : IdentityDbContext<IdentityUser>
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        var adminRoleId = "BE123BA3-1380-4DA9-9DF6-A5784FB1497B";
-        var adminUserId = "08688E7E-4F94-4818-A822-0DC1CDFD3BE6";
         
         base.OnModelCreating(modelBuilder);
 
+        var adminRoleId = "BE123BA3-1380-4DA9-9DF6-A5784FB1497B";
+        var adminUserId = "08688E7E-4F94-4818-A822-0DC1CDFD3BE6";
+        
+        // Создаем экземпляр PasswordHasher
+        var hasher = new PasswordHasher<IdentityUser>();
+
+        // Seed данные для роли
         modelBuilder.Entity<IdentityRole>().HasData(new IdentityRole
         {
             Id = adminRoleId,
-            Name = "Admin",
-            NormalizedName = "ADMIN"
-        
+            Name = "admin", // ← Исправлено на нижний регистр
+            NormalizedName = "ADMIN",
+            ConcurrencyStamp = Guid.NewGuid().ToString() // Добавлен ConcurrencyStamp
         });
         
-        modelBuilder.Entity<IdentityUser>().HasData(new IdentityUser
+        // Seed данные для пользователя
+        var adminUser = new IdentityUser
         {
             Id = adminUserId,
             UserName = "admin",
             NormalizedUserName = "ADMIN",
             Email = "ad@mail.ru",
+            NormalizedEmail = "AD@MAIL.RU", // Добавлено
             EmailConfirmed = true,
-            PasswordHash = new PasswordHasher<IdentityUser>().HashPassword(null,"supperpas69"),
-            SecurityStamp = string.Empty
-        });
+            PasswordHash = hasher.HashPassword(null, "supperpas69"), // Исправлено
+            SecurityStamp = Guid.NewGuid().ToString(), // Исправлено
+            ConcurrencyStamp = Guid.NewGuid().ToString(), // Добавлено
+            PhoneNumber = null,
+            PhoneNumberConfirmed = false,
+            TwoFactorEnabled = false,
+            LockoutEnd = null,
+            LockoutEnabled = true,
+            AccessFailedCount = 0
+        };
         
+        modelBuilder.Entity<IdentityUser>().HasData(adminUser);
+        
+        // Связь пользователя с ролью
         modelBuilder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string>
         {
             RoleId = adminRoleId,
             UserId = adminUserId
-        
         });
-        
+        // var adminRoleId = "BE123BA3-1380-4DA9-9DF6-A5784FB1497B";
+        // var adminUserId = "08688E7E-4F94-4818-A822-0DC1CDFD3BE6";
+        //
+        // base.OnModelCreating(modelBuilder);
+        //
+        // modelBuilder.Entity<IdentityRole>().HasData(new IdentityRole
+        // {
+        //     Id = adminRoleId,
+        //     Name = "Admin",
+        //     NormalizedName = "ADMIN"
+        //
+        // });
+        //
+        // modelBuilder.Entity<IdentityUser>().HasData(new IdentityUser
+        // {
+        //     Id = adminUserId,
+        //     UserName = "admin",
+        //     NormalizedUserName = "ADMIN",
+        //     Email = "ad@mail.ru",
+        //     EmailConfirmed = true,
+        //     PasswordHash = new PasswordHasher<IdentityUser>().HashPassword(null,"supperpas69"),
+        //     SecurityStamp = string.Empty
+        // });
+        //
+        // modelBuilder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string>
+        // {
+        //     RoleId = adminRoleId,
+        //     UserId = adminUserId
+        //
+        // });
+        //
         modelBuilder.Entity<TextField>().HasData(new TextField
         {
             Id = Guid.Parse("D9870D01-C967-4E2E-89DE-5B5E010410F3"),

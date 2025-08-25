@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using MuseumWeb.Models;
+using MuseumWeb.Areas.Admin.Controllers;
 
 namespace MuseumWeb.Controllers;
 
@@ -27,27 +28,115 @@ public class AccountController: Controller
 
     [HttpPost]
     [AllowAnonymous]
-    public async Task<IActionResult> Login(LoginViewModel model, string returnUrl)
+    public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl)
     {
+        
+        
         if (ModelState.IsValid)
         {
-            IdentityUser user = await _userManager.FindByNameAsync(model.UserName);
-            
+            var user = await _userManager.FindByNameAsync(model.UserName);
+        
             if (user != null)
             {
                 await _signInManager.SignOutAsync();
-                Microsoft.AspNetCore.Identity.SignInResult result = await _signInManager.PasswordSignInAsync(
+                var result = await _signInManager.PasswordSignInAsync(
                     user, model.Password, model.RememberMe, false);
+            
                 if (result.Succeeded)
                 {
+                    // ПРОВЕРЯЕМ РОЛИ ПОЛЬЗОВАТЕЛЯ
+                    var userRoles = await _userManager.GetRolesAsync(user);
+                    Console.WriteLine($"✅ User: {user.UserName}, Roles: {string.Join(", ", userRoles)}");
+                
+                    // Если пользователь admin и пытается в админку
+                    if (userRoles.Contains("admin") && !string.IsNullOrEmpty(returnUrl) && returnUrl.Contains("/admin"))
+                    {
+                        return Redirect(returnUrl);
+                    }
+                    // Если admin но returnUrl не указан
+                    else if (userRoles.Contains("admin") && string.IsNullOrEmpty(returnUrl))
+                    {
+                        return RedirectToAction("Index", "Home", new { area = "Admin" });
+                    }
+                    // Если не admin но пытается в админку
+                    else if (!userRoles.Contains("admin") && !string.IsNullOrEmpty(returnUrl) && returnUrl.Contains("/admin"))
+                    {
+                        return RedirectToAction("AccessDenied", new { returnUrl });
+                    }
+                
                     return Redirect(returnUrl ?? "/");
                 }
-
             }
-            ModelState.AddModelError(nameof(LoginViewModel.UserName),"Неверный логин или пароль");
+            ModelState.AddModelError(nameof(LoginViewModel.UserName), "Неверный логин или пароль");
         }
 
         return View(model);
+        
+        
+        // //________
+        // if (ModelState.IsValid)
+        // {
+        //     var user = await _userManager.FindByNameAsync(model.UserName);
+        //
+        //     if (user != null)
+        //     {
+        //         await _signInManager.SignOutAsync();
+        //         var result = await _signInManager.PasswordSignInAsync(
+        //             user, model.Password, model.RememberMe, false);
+        //     
+        //         if (result.Succeeded)
+        //         {
+        //             // Проверяем, является ли пользователь администратором
+        //             var isAdmin = await _userManager.IsInRoleAsync(user, "admin");
+        //         
+        //             // Если пользователь админ и не указан returnUrl, перенаправляем в админку
+        //             if (isAdmin && string.IsNullOrEmpty(returnUrl))
+        //             {
+        //                 return RedirectToAction("Index", "Home", new { area = "Admin" });
+        //             }
+        //         
+        //             // Если пользователь админ и returnUrl указан, но ведет не в админку
+        //             if (isAdmin && !string.IsNullOrEmpty(returnUrl)
+        //                         && !returnUrl.Contains("/admin", StringComparison.OrdinalIgnoreCase))
+        //             {
+        //                 return RedirectToAction("Index", "Home", new { area = "Admin" });
+        //             }
+        //         
+        //             // Если обычный пользователь или указан корректный returnUrl
+        //             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+        //             {
+        //                 return Redirect(returnUrl);
+        //             }
+        //         
+        //             // Для обычных пользователей
+        //             return RedirectToAction("Index", "Home");
+        //         }
+        //     }
+        //     ModelState.AddModelError(nameof(LoginViewModel.UserName), "Неверный логин или пароль");
+        // }
+        //
+        // return View(model);
+        
+        
+        // if (ModelState.IsValid)
+        // {
+        //     IdentityUser user = await _userManager.FindByNameAsync(model.UserName);
+        //     
+        //     if (user != null)
+        //     {
+        //         await _signInManager.SignOutAsync();
+        //         Microsoft.AspNetCore.Identity.SignInResult result = await _signInManager.PasswordSignInAsync(
+        //             user, model.Password, model.RememberMe, false);
+        //         if (result.Succeeded)
+        //         {
+        //             return Redirect(returnUrl ?? "/");
+        //         }
+        //
+        //     }
+        //     ModelState.AddModelError(nameof(LoginViewModel.UserName),"Неверный логин или пароль");
+        // }
+        //
+        // return View(model);
 
     }
 
@@ -56,5 +145,16 @@ public class AccountController: Controller
     {
         await _signInManager.SignOutAsync();
         return RedirectToAction("Index", "Home");
+    }
+    
+    
+    
+    
+    
+    [AllowAnonymous]
+    public IActionResult AccessDenied(string returnUrl = null)
+    {
+        ViewBag.ReturnUrl = returnUrl;
+        return View();
     }
 }
